@@ -23,17 +23,17 @@ In its current configuration the cluster has these node types:
 | `node01`–`node25` | All | 4× Nvidia Titan X | 12 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
 | `node26`–`node30` | ICE | 2× Nvidia RTX 4090 | 24 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
 | `node31` | ICE + GRIMPACT | 2× Nvidia RTX 6000 Pro | 96 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
-| `node32` | ∂AWN | 1× Nvidia RTX 6000 Pro | 96 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
+| `node32` | ∂AWN | 1× Nvidia RTX 5000 Pro + 1× Nvidia RTX 6000 Pro | 48 GB + 96 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
 | `node34` **Fat** | All | 1× Nvidia V100 PCIe | 16 GB | 2× Intel Xeon E5 v3 | 6-core | 1 TB |
 | `node40` **DGX** | All | 8× Nvidia V100 SXM2 | 32 GB | 2× Intel Xeon Silver 4112 | 8-core | 756 GB |
 | `node55` **CPU** | All | — | — | 2× Intel Xeon E5 v4 | 16-core | 512 GB |
 
 ::: warning Dedicated nodes
-`node26`–`node30` (RTX 4090) are dedicated to the ICE group (Prof. Jouvet). Each RTX 6000 Pro GPU has an owner: on `node31`, **GPU 0 is for the ICE group and GPU 1 for the GRIMPACT project**; `node32` has a single GPU (GPU 0) for the **∂AWN group (Prof. Beucler)**. Use a GPU that isn't yours only when it is free and after asking on Discord.
+`node26`–`node30` (RTX 4090) are dedicated to the ICE group (Prof. Jouvet). The GPUs of `node31` and `node32` have owners: on `node31`, **GPU 0 is for the ICE group and GPU 1 for the GRIMPACT project**; both GPUs of `node32` are for the **∂AWN group (Prof. Beucler)**. Use a GPU that isn't yours only when it is free and after asking on Discord.
 :::
 
-::: tip Changed on 19 November 2026
-`node26` now has two RTX 4090s instead of four Titan X, `node31` has the RTX 6000 Pro GPUs instead of RTX 4090s, and `node32` keeps one GPU: jobs that used `CUDA_VISIBLE_DEVICES=1` there must now use `0`.
+::: tip Changed on 16 December 2026
+`node32` has a second GPU, an RTX 5000 Pro (48 GB), next to its RTX 6000 Pro (96 GB). `nvidia-smi` lists the RTX 5000 Pro as GPU 0 and the RTX 6000 Pro as GPU 1, but CUDA programs number the faster card first: `CUDA_VISIBLE_DEVICES=0` is still the RTX 6000 Pro, and `1` is the RTX 5000 Pro. To get the `nvidia-smi` numbering instead, also set `CUDA_DEVICE_ORDER=PCI_BUS_ID`.
 :::
 
 ## First login
@@ -206,7 +206,7 @@ Shared images are in `/soft/containers`:
 
 | Image | Contents | GPUs it covers |
 |-------|----------|----------------|
-| `tf-25.02-tf2-py3.sif` | NVIDIA NGC TensorFlow 25.02: TensorFlow 2.17, CUDA 12.8, Python 3.12 | RTX 4090 (`node26`–`node30`) and RTX 6000 Pro (`node31`, `node32`). Not Titan X or V100: keep conda there. |
+| `tf-25.02-tf2-py3.sif` | NVIDIA NGC TensorFlow 25.02: TensorFlow 2.17, CUDA 12.8, Python 3.12 | RTX 4090 (`node26`–`node30`) and RTX 6000 Pro / RTX 5000 Pro (`node31`, `node32`). Not Titan X or V100: keep conda there. |
 
 Run a command inside an image with `--nv` for GPU access, and **always pick a GPU**: the container sees every GPU of the node, and TensorFlow would take memory on all of them.
 
