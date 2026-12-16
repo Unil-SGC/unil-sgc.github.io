@@ -53,7 +53,10 @@ export default defineConfig({
       {
         text: 'Compute',
         link: '/compute/',
-        items: [{ text: 'Octopus GPU cluster', link: '/compute/octopus' }],
+        items: [
+          { text: 'Octopus GPU cluster', link: '/compute/octopus' },
+          { text: 'Slurm on the ICE GPU nodes', link: '/compute/octopus-slurm' },
+        ],
       },
       {
         text: 'Data',
