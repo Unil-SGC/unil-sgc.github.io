@@ -138,6 +138,7 @@ Why a job waits, as shown in the last column of `squeue`:
 | `Resources`, `Priority` | no free GPU (or cores, or memory) now; jobs submitted earlier go first |
 | `QOSMaxGRESPerUser`, `QOSMaxCpuPerUserLimit` | you already run 2 GPUs or 12 cores in `prod` (1 GPU or 5 cores in `dev`) |
 | `Dependency` | it waits for another job (`--dependency`) |
+| `ReqNodeNotAvail, Reserved for maintenance` | a maintenance window is planned on the nodes and the job's time limit runs into it. The job starts after the window, or at once if you give a `--time` that ends before it. `scontrol show reservation` shows the window |
 | `Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions` | a `burst` job: `prod` needs the GPUs now. Any queue: the nodes are closed |
 
 ## The burst queue
