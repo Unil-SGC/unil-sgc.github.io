@@ -42,25 +42,27 @@ sacct -X            # today's jobs and how they ended
 
 The job keeps running after you log out, so there is no need for `tmux`. With the [IGM container](/compute/octopus#igm-with-igm-ngc), drop the two conda lines and put `/soft/containers/igm-ngc` in front of `igm_run`.
 
-For an interactive shell with a GPU on `node26`:
+For an interactive shell with a GPU:
 
 ```sh
 salloc --partition=dev --gres=gpu:1
 ```
 
-Inside a job your GPU is always number 0, so do not set `CUDA_VISIBLE_DEVICES`. To open a shell inside a running job, for instance to check `nvidia-smi`, use `srun --jobid=<jobid> --overlap --pty bash`.
+The shell opens on the node where a GPU is free, not necessarily `node26`. Inside a job your GPU is always number 0, so do not set `CUDA_VISIBLE_DEVICES`. To open a shell inside a running job, for instance to check `nvidia-smi`, use `srun --jobid=<jobid> --overlap --pty bash`.
 
 ## Queues
 
-| Queue | Nodes | Default time | Maximum time | Per person | Meant for |
-|-------|-------|--------------|--------------|------------|-----------|
-| `dev` | `node26` | 30 min | 12 h | 1 GPU | tests and interactive work |
-| `prod` | `node27`–`node30` | 24 h | 7 days | 2 GPUs | production runs; the default queue |
-| `burst` | `node27`–`node30` | 2 h | 24 h | no limit | many short runs that can be lost |
+The three queues share the 10 GPUs of `node26`–`node30`.
 
-A GPU comes with 6 CPU cores and 60 GB of memory (5 cores and 50 GB in `dev`); change this with `--cpus-per-task` and `--mem`. Jobs beyond your limit wait in the queue. A job is stopped when its time is up, so give a realistic `--time`.
+| Queue | Default time | Maximum time | Per person | Meant for |
+|-------|--------------|--------------|------------|-----------|
+| `dev` | 30 min | 12 h | 1 GPU | tests and interactive work |
+| `prod` | 24 h | 7 days | 2 GPUs | production runs; the default queue |
+| `burst` | 2 h | 24 h | no limit | many short runs that can be lost |
 
-`burst` runs on the GPUs that `prod` leaves free. When a `prod` job needs the GPU, the `burst` job gets a `SIGTERM`, is killed 60 seconds later and is not restarted. It suits parameter sweeps and searches: one run per job, results written as you go.
+A GPU comes with 5 CPU cores and 50 GB of memory; change this with `--cpus-per-task` and `--mem`. Jobs beyond your limit wait in the queue. A job is stopped when its time is up, so give a realistic `--time`.
+
+`burst` runs on the GPUs that `dev` and `prod` leave free. When one of their jobs needs the GPU, the `burst` job gets a `SIGTERM`, is killed 60 seconds later and is not restarted. It suits parameter sweeps and searches: one run per job, results written as you go.
 
 ## Rules
 
