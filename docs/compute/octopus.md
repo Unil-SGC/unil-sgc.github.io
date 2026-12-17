@@ -4,7 +4,7 @@ title: Octopus GPU cluster
 
 # Octopus GPU cluster
 
-Octopus is a GPU cluster operated within the Faculty of Geosciences and Environment (FGSE). Most of it has no job scheduler: users log in, pick a free node and run their jobs there, which makes it flexible but asks for some discipline. The exception is the RTX 4090 nodes of the ICE group (`node26`–`node30`), whose GPUs are handed out by Slurm: see [Slurm on the ICE GPU nodes](/compute/octopus-slurm). This page collects the basics to get started and to be a good neighbour.
+Octopus is a GPU cluster operated within the Faculty of Geosciences and Environment (FGSE). Most of it has no job scheduler: users log in, pick a free node and run their jobs there, which makes it flexible but asks for some discipline. Only the RTX 4090 nodes of the ICE group (`node26`–`node30`) run under [Slurm](/compute/octopus-slurm). This page collects the basics to get started and to be a good neighbour.
 
 ::: info Questions and issues
 The cluster has a dedicated channel on the Geocomputing Centre Discord server, where users help each other and announce reservations. Ask a member of your group or the Centre to add you. Current node reservations and the list of users are kept in an internal note shared there.
@@ -29,11 +29,11 @@ In its current configuration the cluster has these node types:
 | `node55` **CPU** | All | — | — | 2× Intel Xeon E5 v4 | 16-core | 512 GB |
 
 ::: warning Dedicated nodes
-`node26`–`node30` (RTX 4090) are dedicated to the ICE group (Prof. Jouvet) and run under the Slurm scheduler: they are reserved for members of the group, and GPU work goes through the queues ([guide](/compute/octopus-slurm)). The GPUs of `node31` and `node32` have owners: on `node31`, **GPU 0 is for the ICE group and GPU 1 for the GRIMPACT project**; both GPUs of `node32` are for the **∂AWN group (Prof. Beucler)**. Use a GPU that isn't yours only when it is free and after asking on Discord.
+`node26`–`node30` (RTX 4090) are dedicated to the ICE group (Prof. Jouvet) and run under [Slurm](/compute/octopus-slurm). The GPUs of `node31` and `node32` have owners: on `node31`, **GPU 0 is for the ICE group and GPU 1 for the GRIMPACT project**; both GPUs of `node32` are for the **∂AWN group (Prof. Beucler)**. Use a GPU that isn't yours only when it is free and after asking on Discord.
 :::
 
 ::: tip Changed on 17 December 2026
-The GPUs of `node26`–`node30` are handed out by Slurm (queues `dev`, `prod` and `burst`). `node26` is the login node of the ICE group; `node27`–`node30` run Slurm jobs only. `node31` and `node32` are used by ssh as before. Details: [Slurm on the ICE GPU nodes](/compute/octopus-slurm).
+`node26`–`node30` now run under Slurm. `node26` is the login node of the ICE group, `node27`–`node30` are for jobs only. See [Slurm on the ICE GPU nodes](/compute/octopus-slurm).
 :::
 
 ::: tip Changed on 16 December 2026
@@ -251,7 +251,7 @@ ssh node31 tmux kill-session -t $NAME    # stop
 ```
 
 ::: tip RTX 4090 nodes
-This launch by ssh is for `node31`. On `node26`–`node30` submit a Slurm job instead, with `/soft/containers/igm-ngc` in front of `igm_run` in the batch script: see [Run a job](/compute/octopus-slurm#run-a-job).
+This launch by ssh is for `node31`. On `node26`–`node30`, submit a [Slurm job](/compute/octopus-slurm#run-a-job) instead.
 :::
 
 ::: warning RTX 6000 Pro nodes
