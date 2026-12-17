@@ -4,7 +4,7 @@ title: Octopus GPU cluster
 
 # Octopus GPU cluster
 
-Octopus is a GPU cluster operated within the Faculty of Geosciences and Environment (FGSE). It has no job scheduler: users log in, pick a free node and run their jobs there, which makes it flexible but asks for some discipline. This page collects the basics to get started and to be a good neighbour.
+Octopus is a GPU cluster operated within the Faculty of Geosciences and Environment (FGSE). Most of it has no job scheduler: users log in, pick a free node and run their jobs there, which makes it flexible but asks for some discipline. Only the RTX 4090 nodes of the ICE group (`node26`–`node30`) run under [Slurm](/compute/octopus-slurm). This page collects the basics to get started and to be a good neighbour.
 
 ::: info Questions and issues
 The cluster has a dedicated channel on the Geocomputing Centre Discord server, where users help each other and announce reservations. Ask a member of your group or the Centre to add you. Current node reservations and the list of users are kept in an internal note shared there.
@@ -21,7 +21,7 @@ In its current configuration the cluster has these node types:
 | Nodes | Users | GPUs | GPU memory | CPUs | CPU cores | RAM |
 |-------|-------|------|------------|------|-----------|-----|
 | `node01`–`node25` | All | 4× Nvidia Titan X | 12 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
-| `node26`–`node30` | ICE | 2× Nvidia RTX 4090 | 24 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
+| `node26`–`node30` | ICE, through [Slurm](/compute/octopus-slurm) | 2× Nvidia RTX 4090 | 24 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
 | `node31` | ICE + GRIMPACT | 2× Nvidia RTX 6000 Pro | 96 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
 | `node32` | ∂AWN | 1× Nvidia RTX 5000 Pro + 1× Nvidia RTX 6000 Pro | 48 GB + 96 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
 | `node34` **Fat** | All | 1× Nvidia V100 PCIe | 16 GB | 2× Intel Xeon E5 v3 | 6-core | 1 TB |
@@ -29,7 +29,11 @@ In its current configuration the cluster has these node types:
 | `node55` **CPU** | All | — | — | 2× Intel Xeon E5 v4 | 16-core | 512 GB |
 
 ::: warning Dedicated nodes
-`node26`–`node30` (RTX 4090) are dedicated to the ICE group (Prof. Jouvet). The GPUs of `node31` and `node32` have owners: on `node31`, **GPU 0 is for the ICE group and GPU 1 for the GRIMPACT project**; both GPUs of `node32` are for the **∂AWN group (Prof. Beucler)**. Use a GPU that isn't yours only when it is free and after asking on Discord.
+`node26`–`node30` (RTX 4090) are dedicated to the ICE group (Prof. Jouvet) and run under [Slurm](/compute/octopus-slurm). The GPUs of `node31` and `node32` have owners: on `node31`, **GPU 0 is for the ICE group and GPU 1 for the GRIMPACT project**; both GPUs of `node32` are for the **∂AWN group (Prof. Beucler)**. Use a GPU that isn't yours only when it is free and after asking on Discord.
+:::
+
+::: tip Changed on 17 December 2026
+`node26`–`node30` now run under Slurm. `node26` is the login node of the ICE group, `node27`–`node30` are for jobs only. See [Slurm on the ICE GPU nodes](/compute/octopus-slurm).
 :::
 
 ::: tip Changed on 16 December 2026
@@ -74,7 +78,7 @@ Always `ssh` to a compute node before running anything. The login node is shared
 
 ### Check that a node is free
 
-There is no scheduler, so **it is the users' responsibility to monitor their jobs and to avoid interfering with other users' jobs**. A few tools help:
+Outside `node26`–`node30` there is no scheduler, so **it is the users' responsibility to monitor their jobs and to avoid interfering with other users' jobs**. A few tools help:
 
 - `top` shows CPU and memory usage of all processes on a node. It does not show GPU usage, but it shows the host side of any GPU job and its process ID.
 - `nvidia-smi` shows GPU utilisation and the processes running on the GPUs of the node. Its PIDs match the host-side PIDs in `top`. `watch -d -n 0.5 nvidia-smi` is handy to follow GPU usage.
@@ -238,13 +242,17 @@ GPU=0                            # a free GPU on that node (nvidia-smi index)
 ssh -n node31 "tmux new-session -d -s $NAME 'cd $PROJECT && mkdir -p outputs && CUDA_VISIBLE_DEVICES=$GPU TF_CPP_MIN_LOG_LEVEL=3 PYTHONUNBUFFERED=1 /soft/containers/igm-ngc igm_run +experiment=$EXP hydra.run.dir=outputs/$NAME > outputs/$NAME.log 2>&1'"
 ```
 
-Hydra overrides go after `+experiment=$EXP`. On a 4090 node, replace `node31`. Then:
+Hydra overrides go after `+experiment=$EXP`. Then:
 
 ```sh
 tail -f $PROJECT/outputs/$NAME.log       # follow
 ssh node31 tmux ls                       # what is running
 ssh node31 tmux kill-session -t $NAME    # stop
 ```
+
+::: tip RTX 4090 nodes
+This launch by ssh is for `node31`. On `node26`–`node30`, submit a [Slurm job](/compute/octopus-slurm#run-a-job) instead.
+:::
 
 ::: warning RTX 6000 Pro nodes
 Avoid adaptive patching combined with in-loop emulator retraining: each patch shape triggers a new compile, which has hung a run for hours. With 96 GB, large grids run unpatched.
