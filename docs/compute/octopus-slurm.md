@@ -10,9 +10,9 @@ Only members of the ICE group can submit. Conda environments, containers and the
 
 ## Where to work
 
-Log in to `node26` and do everything from there: editing, VS Code, `tmux`, submitting jobs. See [Advanced SSH config](/compute/octopus#advanced-ssh-config) to reach it directly from your laptop. `node27`–`node30` are for jobs only, do not log in to them.
+Log in to `node55` and do everything from there: editing, VS Code, `tmux`, submitting jobs. See [Advanced SSH config](/compute/octopus#advanced-ssh-config) to reach it directly from your laptop. `node26`–`node30` are for jobs only, do not log in to them.
 
-GPU work goes through Slurm on `node26` as well.
+`node55` is shared with the other groups and reads the `work` directories more slowly than the GPU nodes, so keep heavy work and large files for a job.
 
 ## Run a job
 
@@ -32,7 +32,7 @@ cd /work/<username>/myproject
 igm_run +experiment=params
 ```
 
-Then, from `node26`:
+Then, from `node55`:
 
 ```sh
 sbatch run.sh       # submit to the prod queue
@@ -49,7 +49,7 @@ For an interactive shell with a GPU:
 salloc --partition=dev --gres=gpu:1
 ```
 
-The shell opens on the node where a GPU is free, not necessarily `node26`. Inside a job your GPU is always number 0, so do not set `CUDA_VISIBLE_DEVICES`. To open a shell inside a running job, for instance to check `nvidia-smi`, use `srun --jobid=<jobid> --overlap --pty bash`.
+The shell opens on the node where a GPU is free. Inside a job your GPU is always number 0, so do not set `CUDA_VISIBLE_DEVICES`. To open a shell inside a running job, for instance to check `nvidia-smi`, use `srun --jobid=<jobid> --overlap --pty bash`.
 
 ## Queues
 
