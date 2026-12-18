@@ -26,14 +26,14 @@ In its current configuration the cluster has these node types:
 | `node32` | ∂AWN | 1× Nvidia RTX 5000 Pro + 1× Nvidia RTX 6000 Pro | 48 GB + 96 GB | 2× Intel Xeon E5 v3 | 6-core | 128 GB |
 | `node34` **Fat** | All | 1× Nvidia V100 PCIe | 16 GB | 2× Intel Xeon E5 v3 | 6-core | 1 TB |
 | `node40` **DGX** | All | 8× Nvidia V100 SXM2 | 32 GB | 2× Intel Xeon Silver 4112 | 8-core | 756 GB |
-| `node55` **CPU** | All | — | — | 2× Intel Xeon E5 v4 | 16-core | 512 GB |
+| `node55` **CPU** | All | — | — | 2× Intel Xeon E5 v4 | 16-core | 1 TB |
 
 ::: warning Dedicated nodes
 `node26`–`node30` (RTX 4090) are dedicated to the ICE group (Prof. Jouvet) and run under [Slurm](/compute/octopus-slurm). The GPUs of `node31` and `node32` have owners: on `node31`, **GPU 0 is for the ICE group and GPU 1 for the GRIMPACT project**; both GPUs of `node32` are for the **∂AWN group (Prof. Beucler)**. Use a GPU that isn't yours only when it is free and after asking on Discord.
 :::
 
-::: tip Changed on 17 December 2026
-`node26`–`node30` now run under Slurm. `node26` is the login node of the ICE group, `node27`–`node30` are for jobs only. See [Slurm on the ICE GPU nodes](/compute/octopus-slurm).
+::: tip Changed on 18 December 2026
+`node26`–`node30` run under Slurm and are for jobs only. ICE members work from `node55`, which has the Slurm commands. See [Slurm on the ICE GPU nodes](/compute/octopus-slurm).
 :::
 
 ::: tip Changed on 16 December 2026
