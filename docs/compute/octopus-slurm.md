@@ -23,6 +23,7 @@ Put your commands in a batch script, for instance `run.sh`:
 #SBATCH --job-name=myrun
 #SBATCH --gres=gpu:1                              # one GPU
 #SBATCH --time=12:00:00                           # time limit
+# Below, write /work2 or /work3 instead of /work if your directory is there.
 #SBATCH --output=/work/<username>/myrun-%j.out    # %j is the job number
 
 source ~/anaconda3/etc/profile.d/conda.sh
