@@ -61,7 +61,7 @@ The three queues share the 10 GPUs of `node26`–`node30`.
 | `prod` | 24 h | 7 days | 2 GPUs | production runs; the default queue |
 | `burst` | 2 h | 24 h | no limit | many short runs that can be lost |
 
-A GPU comes with 5 CPU cores and 50 GB of memory; change this with `--cpus-per-task` and `--mem`. Jobs beyond your limit wait in the queue. A job is stopped when its time is up, so give a realistic `--time`.
+A GPU comes with 6 CPU cores and 60 GB of memory; change this with `--cpus-per-task` and `--mem`. Jobs beyond your limit wait in the queue. A job is stopped when its time is up, so give a realistic `--time`.
 
 `burst` runs on the GPUs that `dev` and `prod` leave free. When one of their jobs needs the GPU, the `burst` job gets a `SIGTERM`, is killed 60 seconds later and is not restarted. It suits parameter sweeps and searches: one run per job, results written as you go.
 
